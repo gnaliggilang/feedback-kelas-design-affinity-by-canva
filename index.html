@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Feedback: Kelas Design Affinity</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom radio styling for rating numbers */
+        .rating-label {
+            transition: all 0.2s ease;
+        }
+        input[type="radio"]:checked + .rating-label {
+            background-color: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <div class="h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 w-full"></div>
+
+    <main class="max-w-3xl w-full mx-auto px-4 py-12 flex-grow">
+        
+        <div id="form-container" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300">
+            
+            <header class="border-b border-slate-100 pb-8 mb-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-semibold mb-4 tracking-wide uppercase">
+                    ✨ Evaluasi Kelas
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+                    Form Feedback: Yuk, Bantu Evaluasi Kelas Affinity Kita! 🚀
+                </h1>
+                <p class="text-slate-600 leading-relaxed mb-4 text-sm md:text-base">
+                    Halo, Teman-Teman Kreatif! 👋
+                </p>
+                <p class="text-slate-600 leading-relaxed mb-4 text-sm md:text-base">
+                    Enggak terasa kita sudah sampai di penghujung kelas design Affinity by Canva ini. Rasanya seru banget bisa melihat antusiasme dan perkembangan karya teman-teman dari awal materi sampai tahap akhir ini.
+                </p>
+                <p class="text-slate-600 leading-relaxed mb-4 text-sm md:text-base">
+                    Setelah teman-teman mengikuti kelas ini, aku butuh bantuan kecil dari kalian nih. Di bawah ini ada beberapa pertanyaan seputar video pembelajaran, diskusi di grup WhatsApp/Discord, hingga materi secara keseluruhan.
+                </p>
+                <p class="text-slate-600 leading-relaxed mb-6 text-sm md:text-base">
+                    Evaluasi dan pendapat jujur teman-teman bakal jadi modal berharga banget buat aku untuk menyempurnakan kualitas materi dan komunitas di kelas selanjutnya.
+                </p>
+                <div class="flex items-center gap-2 text-amber-600 bg-amber-50 px-4 py-3 rounded-xl border border-amber-100 text-sm font-medium">
+                    <span>⏱️</span>
+                    <span>Cuma butuh waktu 3-5 menit kok. Yuk, tuangkan isi pikiranmu di bawah ini! 👇</span>
+                </div>
+            </header>
+
+            <form id="feedback-form" action="https://formspree.io/f/xwvzzrwp" method="POST" onsubmit="handleSubmit(event)" class="space-y-8">
+                
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        1. Bagaimana kamu menilai kejelasan visual dan audio dalam video pembelajaran? <span class="text-rose-500">*</span>
+                    </label>
+                    <p class="text-xs text-slate-500">Skala 1 (Sangat Buruk) sampai 5 (Sangat Bagus)</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q1" id="q1-1" value="1" class="sr-only" required>
+                            <label for="q1-1" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">1</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q1" id="q1-2" value="2" class="sr-only">
+                            <label for="q1-2" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">2</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q1" id="q1-3" value="3" class="sr-only">
+                            <label for="q1-3" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">3</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q1" id="q1-4" value="4" class="sr-only">
+                            <label for="q1-4" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">4</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q1" id="q1-5" value="5" class="sr-only">
+                            <label for="q1-5" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        2. Apakah penjelasan materi dan studi kasus Affinity mudah dipahami oleh pemula? <span class="text-rose-500">*</span>
+                    </label>
+                    <p class="text-xs text-slate-500">Skala 1 (Sangat Sulit) sampai 5 (Sangat Mudah)</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q2" id="q2-1" value="1" class="sr-only" required>
+                            <label for="q2-1" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">1</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q2" id="q2-2" value="2" class="sr-only">
+                            <label for="q2-2" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">2</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q2" id="q2-3" value="3" class="sr-only">
+                            <label for="q2-3" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">3</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q2" id="q2-4" value="4" class="sr-only">
+                            <label for="q2-4" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">4</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q2" id="q2-5" value="5" class="sr-only">
+                            <label for="q2-5" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        3. Bagaimana penilaianmu terhadap durasi dan pembagian materi per video? Apakah terlalu cepat atau terlalu lambat? <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                        <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors">
+                            <input type="radio" name="q3" value="Terlalu Cepat" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300" required>
+                            <span class="ml-3 font-medium text-slate-700 text-sm">Terlalu Cepat</span>
+                        </label>
+                        <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors">
+                            <input type="radio" name="q3" value="Pas" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                            <span class="ml-3 font-medium text-slate-700 text-sm">Pas / Sesuai</span>
+                        </label>
+                        <label class="relative flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors">
+                            <input type="radio" name="q3" value="Terlalu Lambat" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                            <span class="ml-3 font-medium text-slate-700 text-sm">Terlalu Lambat</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        4. Apakah grup diskusi (WhatsApp/Discord) membantu memecahkan kendala yang kamu hadapi selama belajar? <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q4" id="q4-1" value="1" class="sr-only" required>
+                            <label for="q4-1" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">1</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q4" id="q4-2" value="2" class="sr-only">
+                            <label for="q4-2" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">2</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q4" id="q4-3" value="3" class="sr-only">
+                            <label for="q4-3" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">3</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q4" id="q4-4" value="4" class="sr-only">
+                            <label for="q4-4" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">4</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q4" id="q4-5" value="5" class="sr-only">
+                            <label for="q4-5" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        5. Bagaimana keaktifan dan respons dalam menjawab pertanyaan di grup? <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q5" id="q5-1" value="1" class="sr-only" required>
+                            <label for="q5-1" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">1</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q5" id="q5-2" value="2" class="sr-only">
+                            <label for="q5-2" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">2</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q5" id="q5-3" value="3" class="sr-only">
+                            <label for="q5-3" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">3</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q5" id="q5-4" value="4" class="sr-only">
+                            <label for="q5-4" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">4</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q5" id="q5-5" value="5" class="sr-only">
+                            <label for="q5-5" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        6. Seberapa meningkat keterampilan menggunakan Affinity by Canva setelah mengikuti kelas ini? <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q6" id="q6-1" value="1" class="sr-only" required>
+                            <label for="q6-1" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">1</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q6" id="q6-2" value="2" class="sr-only">
+                            <label for="q6-2" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">2</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q6" id="q6-3" value="3" class="sr-only">
+                            <label for="q6-3" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">3</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q6" id="q6-4" value="4" class="sr-only">
+                            <label for="q6-4" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">4</label>
+                        </div>
+                        <div class="flex-1 min-w-[50px]">
+                            <input type="radio" name="q6" id="q6-5" value="5" class="sr-only">
+                            <label for="q6-5" class="rating-label block text-center py-3 px-4 border border-slate-200 rounded-xl font-medium cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">5</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label for="q7" class="block font-semibold text-slate-900 text-base">
+                        7. Fitur atau teknik Affinity apa yang menurutmu paling bermanfaat setelah mempelajari materi kelas ini? <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" name="q7" id="q7" required placeholder="Contoh: Power Duplicate, Pen Tool, Canva AI, dll." class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition-all">
+                </div>
+
+                <div class="space-y-3">
+                    <label for="q8" class="block font-semibold text-slate-900 text-base">
+                        8. Bagian materi atau video mana yang menurutmu paling membingungkan atau perlu diperbaiki? <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" name="q8" id="q8" required placeholder="Jawab jujur ya, sebutkan materi atau durasi spesifik jika ada." class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition-all">
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block font-semibold text-slate-900 text-base">
+                        9. Seberapa besar kemungkinan kamu akan merekomendasikan kelas Affinity ini kepada teman atau kreator lain? <span class="text-rose-500">*</span>
+                    </label>
+                    <p class="text-xs text-slate-500">Skala 1 (Sangat Tidak Mungkin) sampai 10 (Sangat Mungkin)</p>
+                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 pt-1">
+                        <script>
+                            for(let i=1; i<=10; i++) {
+                                document.write(`
+                                    <div>
+                                        <input type="radio" name="q9" id="q9-${i}" value="${i}" class="sr-only" required>
+                                        <label for="q9-${i}" class="rating-label block text-center py-2.5 px-1 border border-slate-200 rounded-lg text-xs font-semibold cursor-pointer text-slate-700 bg-slate-50 hover:bg-slate-100">${i}</label>
+                                    </div>
+                                `);
+                            }
+                        </script>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label for="q10" class="block font-semibold text-slate-900 text-base">
+                        10. Tuliskan kritik, saran, atau pesan kesan untuk pengembangan kelas ini ke depannya!
+                    </label>
+                    <textarea name="q10" id="q10" rows="4" placeholder="Ketik pesan kesan kamu di sini..." class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition-all resize-none"></textarea>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transform active:scale-98 transition-all cursor-pointer text-sm">
+                        Kirim Feedback 🚀
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <div id="success-container" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 p-8 md:p-12 text-center max-w-xl mx-auto transform scale-95 transition-all duration-500 opacity-0">
+            <div class="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl animate-bounce">
+                🙌
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight">
+                Terima Kasih Banyak, Teman-Teman Kreatif! 🙌✨
+            </h2>
+            <div class="text-slate-600 space-y-4 text-sm md:text-base leading-relaxed mb-8">
+                <p><i>Feedback</i> teman-teman sudah berhasil tersimpan!</p>
+                <p>Makasih banyak ya sudah meluangkan waktu untuk memberikan evaluasi yang jujur dan membangun. Semua masukan kalian bakal aku tampung dan pelajari biar kelas ini bisa berkembang jauh lebih keren lagi ke depannya.</p>
+                <p>Perjalanan belajar teman-teman enggak berhenti sampai di sini. Pintu grup diskusi di <span class="font-semibold text-indigo-600">WhatsApp</span> dan <span class="font-semibold text-indigo-600">Discord</span> bakal tetap terbuka buat kita saling <i>sharing</i>, pamer karya, atau sekadar ngobrol santai seputar dunia desain.</p>
+                <p class="font-medium text-slate-800">Sampai ketemu di ruang diskusi, dan tetap semangat buat terus berkarya serta bereksplorasi dengan Affinity! 🎨👨‍💻</p>
+            </div>
+            <div class="h-px bg-slate-100 my-6"></div>
+            <p class="text-xs text-slate-400">Form ini dibuat khusus untuk Kelas Design Affinity</p>
+        </div>
+
+    </main>
+
+    <footer class="w-full text-center py-6 border-t border-slate-100 bg-white text-xs font-medium text-slate-400 mt-12">
+        &copy; 2026 Kelas Design Affinity by Canva. Made for Creators.
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault(); // Mencegah halaman refresh
+            
+            const form = event.target;
+            const submitButton = form.querySelector('button[type="submit"]');
+            
+            // Ubah text tombol saat loading
+            submitButton.innerText = "Mengirim... ⏳";
+            submitButton.disabled = true;
+
+            // URL APLIKASI WEB DARI GOOGLE APPS SCRIPT KAMU
+            const googleScriptUrl = "https://script.google.com/macros/s/AKfycbyzxrL74Dej5iyq05Lqc2yidkbXsKEtUONhTDoMRq8mcQsgt872_tR2J-jdapkIpR7I/exec";
+
+            fetch(googleScriptUrl, {
+                method: 'POST',
+                mode: 'no-cors', // Menghindari kendala CORS lintas platform
+                body: new FormData(form)
+            })
+            .then(() => {
+                // Efek transisi sukses bawaan kode sebelumnya
+                const formContainer = document.getElementById('form-container');
+                const successContainer = document.getElementById('success-container');
+
+                formContainer.style.opacity = '0';
+                formContainer.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    formContainer.classList.add('hidden');
+                    successContainer.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        successContainer.classList.remove('opacity-0', 'scale-95');
+                        successContainer.classList.add('opacity-100', 'scale-100');
+                    }, 50);
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 300);
+            })
+            .catch(error => {
+                alert("Waduh, ada kendala saat mengirim. Coba lagi ya!");
+                submitButton.innerText = "Kirim Feedback 🚀";
+                submitButton.disabled = false;
+                console.error('Error!', error.message);
+            });
+        }
+    </script>
+</body>
+</html>
